@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sam3-seg-pipeline"
+version = "0.1.0"
+description = "SAM3 text-prompt segmentation pipeline: images -> weld/ground/surface-state masks + a static weld line. Reusable, self-contained."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy",
+    "opencv-python",
+    # SAM3 support is only in recent ultralytics; pin/upgrade as needed.
+    "ultralytics>=8.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+# `sam3-seg --model ... --images '...' --out ...`
+sam3-seg = "sam3_seg_pipeline.run:main"
+
+[tool.setuptools]
+packages = ["sam3_seg_pipeline"]
